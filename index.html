@@ -1,525 +1,57 @@
 <!DOCTYPE html>
-<html lang="fr" data-lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
-  <script>
-  document.addEventListener('contextmenu', event => event.preventDefault());
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Portfolio — BOYER Romain</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Sora:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="shared.css">
-  <style>
-    section { padding: 100px max(2rem, 6vw); max-width: 1100px; margin: 0 auto; }
-    section + section { padding-top: 80px; }
-
-    /* ══ LANGUE ══ */
-    .lang-switch { display: flex; align-items: center; gap: 0.3rem; }
-    .lang-btn {
-      background: none; border: 1px solid var(--border); border-radius: 2px;
-      padding: 0.2rem 0.55rem; font-family: var(--mono); font-size: 11px;
-      color: var(--ink3); cursor: pointer; transition: all var(--transition);
-    }
-    .lang-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-    .lang-btn:hover:not(.active) { border-color: var(--ink2); color: var(--ink2); }
-    [data-lang="fr"] [data-en] { display: none !important; }
-    [data-lang="en"] [data-fr] { display: none !important; }
-
-    /* ══ HERO ══ */
-    #hero {
-      padding-top: 140px; padding-bottom: 80px;
-      display: grid; grid-template-columns: 1fr auto;
-      gap: 3rem; align-items: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .hero-tag {
-      font-family: var(--mono); font-size: 11px; font-weight: 400;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 1.2rem;
-      display: flex; align-items: center; gap: 0.7rem;
-    }
-    .hero-tag::before { content:''; display: inline-block; width: 24px; height: 1px; background: var(--accent); }
-    h1 { font-size: clamp(2.6rem, 5.5vw, 4.8rem); font-weight: 700; line-height: 1.07; letter-spacing: -0.03em; }
-    h1 span { color: var(--accent); }
-    .hero-sub { margin-top: 1.4rem; font-size: 1rem; font-weight: 300; color: var(--ink2); max-width: 520px; line-height: 1.8; }
-    .hero-cta { margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap; }
-    .hero-aside { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
-    .status-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #22c55e; margin-right: 6px; animation: pulse 2s infinite; }
-    @keyframes pulse { 0%,100%{opacity:1;}50%{opacity:0.4;} }
-
-    /* Photo */
-    .avatar-wrap {
-      width: 160px; height: 160px; border-radius: 50%;
-      border: 2px solid var(--border); overflow: hidden;
-      background: var(--bg2); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .avatar-placeholder { font-family: var(--mono); font-size: 10px; color: var(--ink3); text-align: center; padding: 1rem; line-height: 1.8; }
-    .hero-infos { font-family: var(--mono); font-size: 11px; color: var(--ink3); line-height: 2.1; text-align: center; }
-    .hero-infos strong { display: block; color: var(--ink2); font-weight: 500; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
-
-    /* ══ SECTION TITLES ══ */
-    .section-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.7rem; }
-    .section-label::before { content: attr(data-num); color: var(--ink3); }
-    h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 3rem; }
-
-    /* ══ À PROPOS ══ */
-    #apropos { border-bottom: 1px solid var(--border); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
-    .about-text p { color: var(--ink2); margin-bottom: 1rem; font-weight: 300; }
-    .about-text p strong { color: var(--ink); font-weight: 600; }
-    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    .stat-box { padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-    .stat-box .num { font-size: 2rem; font-weight: 700; font-family: var(--mono); color: var(--accent); line-height: 1; }
-    .stat-box .label { font-size: 12px; font-family: var(--mono); color: var(--ink3); margin-top: 0.3rem; letter-spacing: 0.04em; }
-
-    /* ══ COMPÉTENCES ══ */
-    #competences { border-bottom: 1px solid var(--border); }
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
-    .skill-cat { padding: 1.8rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); transition: border-color var(--transition), transform var(--transition); }
-    .skill-cat:hover { border-color: var(--ink); transform: translateY(-2px); }
-    .skill-cat-title { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-
-    /* ══ PROJETS ══ */
-    #projets { border-bottom: 1px solid var(--border); }
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-    .project-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      overflow: hidden; text-decoration: none; color: inherit; display: block;
-      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
-    }
-    .project-card:hover { border-color: var(--ink); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
-    .project-thumb {
-      height: 200px; background: var(--bg2);
-      display: flex; align-items: center; justify-content: center;
-      border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
-    }
-    .project-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
-    .project-card:hover .project-thumb img { transform: scale(1.05); }
-    .project-thumb canvas { position: absolute; inset: 0; }
-    .project-thumb-overlay { position: absolute; inset: 0; z-index: 2; background: linear-gradient(to top, rgba(26,25,22,0.45) 0%, transparent 55%); opacity: 0; transition: opacity var(--transition); }
-    .project-card:hover .project-thumb-overlay { opacity: 1; }
-    .thumb-label { position: relative; z-index: 3; background: rgba(245,244,240,0.88); padding: 4px 12px; border-radius: 2px; font-size: 10px; font-family: var(--mono); backdrop-filter: blur(4px); color: var(--ink3); }
-    .project-thumb:has(img) .thumb-label { display: none; }
-    .thumb-arrow { position: absolute; bottom: 12px; right: 14px; z-index: 4; width: 32px; height: 32px; background: var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--bg); font-size: 14px; opacity: 0; transform: translateY(4px); transition: opacity var(--transition), transform var(--transition); }
-    .project-card:hover .thumb-arrow { opacity: 1; transform: translateY(0); }
-    .project-body { padding: 1.5rem; }
-    .project-type { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem; }
-    .project-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
-    .project-desc { font-size: 13px; color: var(--ink2); font-weight: 300; line-height: 1.6; margin-bottom: 1rem; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .project-has3d { position: absolute; top: 12px; left: 12px; z-index: 4; font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; background: var(--accent); color: #fff; padding: 3px 8px; border-radius: 2px; text-transform: uppercase; }
-
-    /* ══ CV ══ */
-    #cv { border-bottom: 1px solid var(--border); }
-    .cv-layout { display: grid; grid-template-columns: 1fr 320px; gap: 3rem; align-items: start; }
-    .cv-group + .cv-group { margin-top: 2rem; }
-    .cv-group-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; color: var(--ink3); text-transform: uppercase; margin-bottom: 1.2rem; }
-    .cv-line { display: flex; justify-content: space-between; align-items: flex-start; padding: 0.9rem 0; border-bottom: 1px solid var(--bg2); }
-    .cv-line:last-child { border-bottom: none; }
-    .cv-line-title { font-weight: 600; font-size: 14px; margin-bottom: 0.15rem; }
-    .cv-line-sub { font-size: 12px; color: var(--ink2); font-family: var(--mono); }
-    .cv-line-date { font-family: var(--mono); font-size: 11px; color: var(--accent); white-space: nowrap; margin-left: 1rem; flex-shrink: 0; }
-    /* PDF card */
-    .cv-pdf-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-    .cv-pdf-header { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 1.2rem; border-bottom: 1px solid var(--border); background: var(--bg2); }
-    .cv-pdf-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); }
-    .cv-pdf-preview { min-height: 360px; display: flex; align-items: center; justify-content: center; }
-    .cv-pdf-preview iframe { width: 100%; height: 400px; border: none; display: block; }
-    .cv-pdf-placeholder { text-align: center; font-family: var(--mono); font-size: 12px; color: var(--ink3); padding: 2.5rem 1.5rem; line-height: 2; }
-    .cv-pdf-placeholder svg { display: block; margin: 0 auto 1rem; opacity: 0.3; }
-    .cv-pdf-placeholder code { background: var(--bg2); border: 1px solid var(--border); padding: 0.1em 0.4em; border-radius: 2px; color: var(--accent); font-size: 11px; }
-
-    /* ══ CONTACT ══ */
-    #contact { }
-    .contact-intro { font-size: 1rem; font-weight: 300; color: var(--ink2); max-width: 600px; line-height: 1.8; margin-bottom: 1rem; }
-    .contact-links-row { display: flex; flex-wrap: wrap; gap: 1rem; }
-    .contact-link-card { display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1.4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; color: var(--ink2); font-family: var(--mono); transition: all var(--transition); }
-    .contact-link-card:hover { border-color: var(--ink); color: var(--ink); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
-    .contact-link-card .icon { font-size: 16px; }
-    .contact-link-card .lbl { font-size: 10px; display: block; color: var(--ink3); margin-bottom: 0.1rem; letter-spacing: 0.06em; text-transform: uppercase; }
-    .contact-link-card .val { font-size: 13px; color: var(--ink); }
-
-    /* ══ ANIMATIONS AU DÉFILEMENT ══ */
-    .anim         { opacity:0; transform:translateY(32px);  transition:opacity .65s cubic-bezier(.4,0,.2,1), transform .65s cubic-bezier(.4,0,.2,1); }
-    .anim-left    { opacity:0; transform:translateX(-44px); transition:opacity .65s cubic-bezier(.4,0,.2,1), transform .65s cubic-bezier(.4,0,.2,1); }
-    .anim-right   { opacity:0; transform:translateX(44px);  transition:opacity .65s cubic-bezier(.4,0,.2,1), transform .65s cubic-bezier(.4,0,.2,1); }
-    .anim-scale   { opacity:0; transform:scale(0.9);        transition:opacity .6s  cubic-bezier(.4,0,.2,1), transform .6s  cubic-bezier(.4,0,.2,1); }
-    .anim.visible, .anim-left.visible, .anim-right.visible, .anim-scale.visible { opacity:1; transform:none; }
-    .anim-d1 { transition-delay:.07s; }
-    .anim-d2 { transition-delay:.14s; }
-    .anim-d3 { transition-delay:.21s; }
-    .anim-d4 { transition-delay:.28s; }
-
-    /* ══ RESPONSIVE ══ */
-    @media (max-width:900px) {
-      #hero { grid-template-columns:1fr; }
-      .hero-aside { flex-direction:row; justify-content:flex-start; }
-      .hero-infos { text-align:left; }
-      .about-grid, .cv-layout { grid-template-columns:1fr; gap:2rem; }
-    }
-    @media (max-width:600px) { .avatar-wrap { width:110px; height:110px; } }
-  </style>
+<meta charset="utf-8"><title data-f="Romain Boyer, élève ingénieur en électronique et informatique" data-e="Romain Boyer, electronics and computer engineering student">Romain Boyer, élève ingénieur en électronique et informatique</title><link rel="icon" href="data:,">
+<meta name="description" content="Portfolio de Romain Boyer, élève ingénieur à l’ESEO Angers, à la recherche d’une alternance de septembre 2027 à septembre 2029 en électronique, systèmes embarqués et informatique.">
+<meta property="og:title" content="Romain Boyer, élève ingénieur en électronique et informatique"><meta property="og:description" content="Portfolio de Romain Boyer, élève ingénieur à l’ESEO Angers, à la recherche d’une alternance de septembre 2027 à septembre 2029 en électronique, systèmes embarqués et informatique."><meta property="og:type" content="website"><meta property="og:url" content="https://romainboyer.com/"><meta property="og:image" content="https://romainboyer.com/assets/photo1.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-
-
-
-  <!-- ══ NAV ══ -->
-  <nav>
-    <a class="nav-logo" href="#hero">⇪</a>
-    <ul class="nav-links">
-      <li><a href="#apropos"><span data-fr>À propos</span><span data-en>About</span></a></li>
-      <li><a href="#competences"><span data-fr>Compétences</span><span data-en>Skills</span></a></li>
-      <li><a href="#projets"><span data-fr>Projets</span><span data-en>Projects</span></a></li>
-      <li><a href="#cv">CV</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="lang-switch">
-      <button class="lang-btn active" onclick="setLang('fr',this)">FR</button>
-      <button class="lang-btn" onclick="setLang('en',this)">EN</button>
-    </div>
-  </nav>
-
-  <!-- ══ HERO ══ -->
-  <section id="hero">
-    <div>
-      <div class="hero-tag">
-        <span data-fr>Recherche d'alternance · Sept. 2026 – Sept. 2029 · 3 ans</span>
-        <span data-en>Looking for apprenticeship · Sept. 2026 - Sept 2029 · 3 years</span>
-      </div>
-      <!-- ✏️ PRÉNOM NOM -->
-      <h1>Romain<br><span>Boyer</span></h1>
-      <p class="hero-sub">
-        <span data-fr>Étudiant en <strong>électronique &amp; informatique</strong>, passionné par la conception de systèmes, le prototypage et la modélisation 3D. À la recherche d'une alternance pour développer mon savoir-faire technique.</span>
-        <span data-en>Student in <strong>electronics &amp; embedded systems</strong>, passionate about system design, prototyping and 3D modelling. Seeking an apprenticeship to grow my technical expertise.</span>
-      </p>
-
-      <div class="hero-cta">
-        <a href="#contact" class="btn btn-primary"><span data-fr>Me contacter</span><span data-en>Contact me</span></a>
-        <a href="#projets" class="btn btn-ghost"><span data-fr>Voir les projets</span><span data-en>See projects</span></a>
-      </div>
-    </div>
-
-    <div class="hero-aside">
-      <div class="avatar-wrap">
-        <img src="photo1.jpg" alt="Photo de profil">
-      </div>
-      <div class="hero-infos">
-        <span class="status-dot"></span><span data-fr>Disponible</span><span data-en>Available</span><br>
-        <strong data-fr>Formation</strong><strong data-en>Education</strong>
-        <a href="https://www.eseo.fr/ecole/ecole-ingenieurs-generalistes/" target="_blank" class="eseo-title">
-        <span data-fr>ESEO - Ingénieur Généraliste</span><span data-en>ESEO - Generalist Engineer</span> <br></a>
-        <!-- ✏️ VILLE -->
-        <strong data-fr>Localisation</strong><strong data-en>Location</strong>
-        France<br>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ À PROPOS ══ -->
-  <section id="apropos">
-    <div class="section-label anim" data-num="01"><span data-fr>À propos</span><span data-en>About</span></div>
-    <h2 class="anim anim-d1"><span data-fr>Qui suis-je ?</span><span data-en>Who am I?</span></h2>
-    <div class="about-grid">
-      <div class="about-text anim anim-left">
-        <p data-fr>Animé par les <strong>systèmes embarqués & l'IA</strong>, j'ai développé des compétences  en électronique analogique et numérique, ainsi qu'en programmation bas niveau.</p>
-        <p data-fr>Mon attrait pour la conception 3D avec Fusion me permet de mener des projets de bout en bout : du schéma électrique à la pièce imprimée en 3D, en passant par le firmware.</p>
-        <p data-fr>Je cherche une alternance pour septembre 2026 qui me permette d'apprendre auprès de professionnels tout en apportant ma curiosité et ma rigueur à des projets concrets.</p>
-        <p data-en>Passionate about <strong>embedded systems & AI</strong>, I am building solid skills in analog and digital electronics, as well as low-level programming.</p>
-        <p data-en>My interest in 3D design with Fusion  lets me carry projects from end to end: from electrical schematics to 3D-printed parts and firmware.</p>
-        <p data-en>I am looking for an apprenticeship to learn from experienced professionals while contributing my curiosity and rigour to real projects.</p>
-      </div>
-      <div class="about-stats">
-        <div class="stat-box anim anim-scale anim-d1"><div class="num">2</div><div class="label"><span data-fr>Projets réalisés</span><span data-en>Projects done</span></div></div>
-        <div class="stat-box anim anim-scale anim-d3"><div class="num">5</div><div class="label"><span data-fr>Compétences techniques clés</span><span data-en>Key technical skills</span></div></div>
-        <div class="stat-box anim anim-scale anim-d2"><div class="num">2</div><div class="label"><span data-fr>Langages principaux</span><span data-en>Main languages</span></div></div>
-        <div class="stat-box anim anim-scale anim-d4"><div class="num">100%</div><div class="label"><span data-fr>Motivé</span><span data-en>Motivated</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ COMPÉTENCES ══ -->
-  <section id="competences">
-    <div class="section-label anim" data-num="02"><span data-fr>Compétences</span><span data-en>Skills</span></div>
-    <h2 class="anim anim-d1"><span data-fr>Savoir-faire technique</span><span data-en>Technical expertise</span></h2>
-    <div class="skills-grid">
-      <div class="skill-cat anim anim-d1">
-        <div class="skill-cat-title"><span data-fr>Électronique</span><span data-en>Electronics</span></div>
-        <div class="skill-tags">
-          <span class="tag" data-fr>Conception  de circuit électronique</span><span class="tag" data-en>Electronic circuit design</span>
-          <span class="tag" data-fr>Simulation électronique</span><span class="tag" data-en>Electronic simulation</span>
-          <span class="tag" data-fr>Oscilloscope</span><span class="tag" data-en>Oscilloscope</span>
-        </div>
-      </div>
-      <div class="skill-cat anim anim-d3">
-        <div class="skill-cat-title"><span data-fr>Systèmes embarqués</span><span data-en>Embedded systems</span></div>
-        <div class="skill-tags">
-          <span class="tag">Programmation MCU</span><span class="tag" data-en>MCU Programming</span>
-          <span class="tag" data-fr>UART / SPI / I²C / CAN ...</span>
-        </div>
-      </div>
-      <div class="skill-cat anim anim-d2">
-        <div class="skill-cat-title"><span data-fr>Programmation</span><span data-en>Programming</span></div>
-        <div class="skill-tags">
-          <span class="tag">C / C++</span><span class="tag">Python</span>
-        </div>
-      </div>
-      <div class="skill-cat anim anim-d4">
-        <div class="skill-cat-title"><span data-fr>Outils</span><span data-en>Tools</span></div>
-        <div class="skill-tags">
-          <span class="tag">Git</span><span class="tag">Linux</span>
-          <span class="tag">Matlab/Simulink</span><span class="tag">LTSpice</span>
-          <span class="tag">KiCad</span><span class="tag">Altium</span>
-        </div>
-      </div>
-      <div class="skill-cat anim anim-d3">
-        <div class="skill-cat-title"><span data-fr>CAO & Conception</span><span data-en>CAD & Design</span></div>
-        <div class="skill-tags">
-          <span class="tag">Fusion</span>
-          <span class="tag" data-fr>Impression 3D</span><span class="tag" data-en>3D Printing</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ PROJETS ══ -->
-  <section id="projets">
-    <div class="section-label anim" data-num="03"><span data-fr>Projets</span><span data-en>Projects</span></div>
-    <h2 class="anim anim-d1"><span data-fr>Réalisations</span><span data-en>Work</span></h2>
-    <div class="projects-grid">
-
-      <!-- Bras robotique -->
-      <a class="project-card anim anim-d1" href="projets/projet-1/index.html">
-        <div class="project-thumb" id="thumb1">
-          <img src="images/brasrobotique.png" alt="Projet 2">
-          <span class="project-has3d">2025</span>
-        </div>
-        <div class="project-body">
-          <!-- ✏️ TYPE -->
-          <div class="project-type"><span data-fr>Systèmes embarqués</span><span data-en>Embedded systems</span></div>
-          <!-- ✏️ TITRE -->
-          <div class="project-title"><span data-fr>Bras robotique</span><span data-en>Robotic arm</span></div>
-          <!-- ✏️ DESCRIPTION -->
-          <p class="project-desc"><span data-fr>Bras robotique sur 4 axes, programmé sur une carte Nucleo.</span><span data-en>4-axis robotic arm, programmed on a Nucleo board.</span></p>
-          <div class="project-tags"><span class="tag">C</span><span class="tag">STM32</span><span class="tag">PCB</span><span class="tag">Fusion</span><span class="tag">KiCad</span></div>
-        </div>
-      </a>
-
-      <!-- Capteur ultrason -->
-      <a class="project-card anim anim-d2" href="projets/projet-3/index.html">
-        <div class="project-thumb" id="thumb2">
-          <img src="images/cablage2.jpg" alt="Projet 2">
-          <span class="project-has3d">2025</span>
-        </div>
-        <div class="project-body">
-          <div class="project-type"><span data-fr>Traitement du signal</span><span data-en>Signal processing</span></div>
-          <div class="project-title"><span data-fr>Module ultrasons</span><span data-en>Ultrasound module</span></div>
-          <p class="project-desc"><span data-fr>Capteur ultrasons avec traitement électronique pour mesurer des distances.</span><span data-en>Ultrasound sensor with electronic signal processing to measure distances</span></p>
-          <div class="project-tags"><span class="tag" data-fr>Électronique analogique</span><span class="tag" data-en>Analog electronics</span><span class="tag" data-fr>Acquisition de signal</span><span class="tag" data-en>Signal Acquisition</span><span class="tag" data-fr>Filtrage & Traitement du signal</span><span class="tag" data-en>Signal Filtering & Processing</span></div>
-        </div>
-      </a>
-
-      <!-- Loquet -->
-      <a class="project-card anim anim-d2" href="projets/projet-2/index.html">
-        <div class="project-thumb" id="thumb2">
-          <img src="images/cablage.jpg" alt="Projet 2">
-          <span class="project-has3d">2024</span>
-        </div>
-        <div class="project-body">
-          <div class="project-type"><span data-fr>Systèmes embarqués</span><span data-en>Embedded systems</span></div>
-          <div class="project-title"><span data-fr>Loquet contrôlé par clavier matriciel</span><span data-en>Latch controlled by matrix keypad</span></div>
-          <p class="project-desc"><span data-fr>Loquet électronique, contrôlé par clavier matriciel, LED et gâche. </span><span data-en>Electronic latch, controlled via matrix keypad, LEDs, and electric strike.</span></p>
-          <div class="project-tags"><span class="tag">C</span><span class="tag">PCB</span><span class="tag">STM32</span></div>
-        </div>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ══ CV ══ -->
-  <section id="cv">
-    <div class="section-label anim" data-num="04">Curriculum Vitæ</div>
-    <h2 class="anim anim-d1"><span data-fr>Parcours</span><span data-en>Background</span></h2>
-    <div class="cv-layout">
-
-      <div class="anim anim-left">
-        <div class="cv-group">
-          <div class="cv-group-label"><span data-fr>Formation</span><span data-en>Education</span></div>
-          <!-- ✏️ FORMATIONS -->
-          <div class="cv-line">
-            <div>
-              <div class="cv-line-title"><span data-fr>Ingénieur en électronique et informatique </span><span data-en>Electronics and Computer Engineer</span></div>
-              <div class="cv-line-sub"><span data-fr>École Supérieure d’Électronique de l’Ouest (ESEO) · Angers</span><span data-en>ESEO · Angers, France</span></div>
-            </div>
-            <div class="cv-line-date">2024 – EN COURS</div>
-          </div>
-          <div class="cv-line">
-            <div>
-              <div class="cv-line-title"><span data-fr>Baccalauréat général </span><span data-en>General Baccalaureate</span></div>
-              <div class="cv-line-sub"><span data-fr>Sacré-Coeur La Salle · Angers</span><span data-en>Sacré-Coeur La Salle · Angers, France</span></div>
-              <div class="cv-group-label"><span data-fr>Options "Mathématiques" et "Numériques et Sciences Informatiques (NSI)"</span><span data-en>Option "Mathematics" and "Digital Technology and Computer Science"</span></div>
-            </div>
-            <div class="cv-line-date">2021 - 2024</div>
-          </div>
-        </div>
-        <div class="cv-group">
-          <div class="cv-group-label"><span data-fr>Expériences</span><span data-en>Experience</span></div>
-          <!-- ✏️ EXPÉRIENCES -->
-          <div class="cv-line">
-            <div>
-              <div class="cv-line-title"><span data-fr>Vendeur en boulangerie</span><span data-en>Bakery salesman</span></div>
-              <div class="cv-line-sub"><span data-fr>Maison Becam · 9,5 heures par semaine</span><span data-en>Maison Becam · 9.5 hours per week</span></div>
-            </div>
-            <div class="cv-line-date">DEPUIS MAI 2025</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Aperçu PDF -->
-      <div class="cv-pdf-card anim anim-right">
-        <div class="cv-pdf-header">
-          <span class="cv-pdf-label">CV</span>
-          <a href="cv_boyer_romain.pdf" download class="btn btn-primary" style="font-size:11px;padding:.35rem .9rem;">
-            ↓ <span data-fr>Télécharger</span><span data-en>Download</span>
-          </a>
-        </div>
-        <div class="cv-pdf-preview" id="cvPreviewWrap">
-          <iframe
-            id="cvIframe"
-            src="cv_boyer_romain.pdf#toolbar=0&navpanes=0&scrollbar=0&zoom=50"
-            title="Aperçu CV"
-            style="display:none; width:300%; height:440px; border:none;"
-            onload="this.style.display='block'; document.getElementById('cvPlaceholder').style.display='none';">
-          </iframe>
-          <div class="cv-pdf-placeholder" id="cvPlaceholder">
-            <svg width="360" height="440" viewBox="0 0 36 44" fill="none" stroke="currentColor" stroke-width="5">
-              <path d="M4 0h18l14 14v30H4V0z"/><path d="M22 0v14h14"/>
-              <line x1="100" y1="24" x2="26" y2="24"/><line x1="10" y1="30" x2="20" y2="30"/>
-            </svg>
-            <span data-fr>Placez <code>cv.pdf</code><br>dans le dossier racine<br>pour voir l'aperçu</span>
-            <span data-en>Place <code>cv.pdf</code><br>in the root folder<br>to see the preview</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ══ CONTACT ══ -->
-  <section id="contact">
-    <div class="section-label anim" data-num="05">Contact</div>
-    <h2 class="anim anim-d1"><span data-fr>Travaillons ensemble</span><span data-en>Let's work together</span></h2>
-    <!-- ══ LIENS ALTERNANCE ══ -->
-    <p class="contact-intro anim">
-      <span data-fr>🔗 Liens utiles</span>
-      <span data-en>🔗 Useful links</span>
-    </p>
-    <div class="hero-alt-links" style="margin-top:1.2rem; margin-bottom:1.5rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
-      <a href="https://www.eseo.fr/formations/cycle-ingenieur-eseo-statut-apprenti/" 
-        target="_blank" class="contact-link-card" style="padding:0.6rem 1rem;">
-        <span class="icon" style="font-size:16px;">📘</span>
-        <span>
-          <span class="lbl"><span data-fr>Programme</span><span data-en>Program</span></span>
-          <span class="val"><span data-fr>Mon alternance à l'ESEO</span><span data-en>My apprenticeship at ESEO</span></span>
-        </span>
-      </a>
-      <a href="https://eseo.fr/wp-content/uploads/2024/06/recruter-un-alternant-eseo.pdf" 
-        target="_blank" class="contact-link-card" style="padding:0.6rem 1rem;">
-        <span class="icon" style="font-size:16px;">🏢</span>
-        <span>
-          <span class="lbl"><span data-fr>Recruteurs</span><span data-en>Employers</span></span>
-          <span class="val"><span data-fr>Accueillir un alternant</span><span data-en>Host an apprentice</span></span>
-        </span>
-      </a>
-    </div>
-    <p class="contact-intro anim">
-      <span data-fr>Vous cherchez un alternant motivé en électronique et informatique ? N'hésitez pas à me contacter via l'un de ces canaux.</span>
-      <span data-en>Looking for a motivated apprentice in electronics and computer science? Feel free to reach out through any of the channels below.</span>
-    </p>
-    <div class="contact-links-row anim anim-d1">
-      <!-- ✏️ EMAIL -->
-      <a href="mailto:romain_boyer@reseau.eseo.fr" class="contact-link-card">
-        <span class="icon">✉</span>
-        <span><span class="lbl">Email</span><span class="val">romain_boyer@reseau.eseo.fr</span></span>
-      </a>
-      <!-- ✏️ LINKEDIN -->
-      <a href="https://linkedin.com/in/romainbyr" target="_blank" class="contact-link-card">
-        <span class="icon" style="font-family:var(--sans);font-weight:700;font-size:14px;">in</span>
-        <span><span class="lbl">LinkedIn</span><span class="val">/romainbyr</span></span>
-      </a>
-      <!-- ✏️ GITHUB -->
-      <a href="https://github.com/rbyr-gh" target="_blank" class="contact-link-card">
-        <span class="icon" style="font-family:var(--mono);font-size:12px;">GH</span>
-        <span><span class="lbl">GitHub</span><span class="val">/rbyr-gh</span></span>
-      </a>
-    </div>
-  </section>
-
-  <footer>
-    <span class="footer-copy">© 2026 Romain BOYER</span>
-    <div class="footer-links">
-      <a href="#hero"><span data-fr>Haut de page</span><span data-en>Back to top</span></a>
-      <a href="#contact">Contact</a>
-    </div>
-  </footer>
-
-  <script>
-    // ══ LANGUE ══
-    function setLang(lang, btn) {
-      document.documentElement.setAttribute('data-lang', lang);
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      try { localStorage.setItem('portfolio-lang', lang); } catch(e) {}
-    }
-    try {
-      const saved = localStorage.getItem('portfolio-lang');
-      if (saved) {
-        document.documentElement.setAttribute('data-lang', saved);
-        document.querySelectorAll('.lang-btn').forEach(b =>
-          b.classList.toggle('active', b.textContent.toLowerCase() === saved));
-      }
-    } catch(e) {}
-
-    // ══ ANIMATIONS AU DÉFILEMENT ══
-    const animEls = document.querySelectorAll('.anim, .anim-left, .anim-right, .anim-scale');
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-    animEls.forEach(el => io.observe(el));
-
-    // ══ CIRCUITS CANVAS (si pas d'image sur la carte projet) ══
-    function drawCircuit(id, color) {
-      const parent = document.getElementById(id);
-      if (!parent || parent.querySelector('img')) return;
-      const canvas = document.createElement('canvas');
-      canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0.15;z-index:1;';
-      parent.appendChild(canvas);
-      const ctx = canvas.getContext('2d');
-      function resize() { canvas.width = parent.offsetWidth; canvas.height = parent.offsetHeight; draw(); }
-      function draw() {
-        const w = canvas.width, h = canvas.height;
-        ctx.clearRect(0,0,w,h); ctx.lineWidth = 1;
-        const step = 28;
-        for (let x = 0; x < w; x += step) for (let y = 0; y < h; y += step) {
-          if (Math.random() > 0.6) {
-            ctx.strokeStyle = color; ctx.beginPath(); ctx.moveTo(x,y);
-            const d = Math.random() > 0.5 ? [step,0] : [0,step];
-            ctx.lineTo(x+d[0],y+d[1]); ctx.stroke();
-          }
-          if (Math.random() > 0.85) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x,y,2,0,Math.PI*2); ctx.fill(); }
-        }
-      }
-      resize(); window.addEventListener('resize', resize);
-    }
-    drawCircuit('thumb1','#2a52be');
-    drawCircuit('thumb2','#c8521a');
-    drawCircuit('thumb3','#1a1916');
-  </script>
-</body>
-</html>
+<nav aria-label="Navigation principale" data-en="Main navigation"><div><a class="name" href="#accueil">Romain Boyer</a>
+<div class="links"><a href="#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a><a href="#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a><a href="#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a><a href="#contact"><span lang="fr">Contact</span><span lang="en">Contact</span></a></div>
+<div class="sw"><button data-l="fr" aria-pressed="true" title="Français">FR</button><button data-l="en" aria-pressed="false" title="English">EN</button></div>
+<button class="icon" id="theme" aria-label="Changer de thème" data-en="Toggle theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg></button></div></nav>
+<main><section class="band hero" id="accueil">
+<svg class="traces" viewBox="300 0 600 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M900 70H700L600 170V300"/><path d="M900 150H760L600 310"/><path d="M900 300H600"/><path d="M900 500H760L600 340"/><path d="M900 420H790L690 320"/><path d="M520 0V60L600 140V300"/><path d="M330 0V50L400 120H470L600 250"/><path class="sig" d="M900 70H700L600 170V300"/><circle cx="700" cy="70" r="7"/><circle cx="790" cy="420" r="7"/><circle cx="400" cy="120" r="7"/><circle cx="520" cy="60" r="7"/><circle cx="760" cy="500" r="7"/></svg>
+<div class="hg"><div>
+<h1><span lang="fr">Bonjour, je suis</span><span lang="en">Hello, I’m</span><b>Romain Boyer</b></h1>
+<p class="lead"><span lang="fr">Élève ingénieur en <strong>électronique et informatique</strong> à l’<a href="https://www.eseo.fr/ecole/ecole-ingenieurs-generalistes/" target="_blank" rel="noopener">ESEO Angers</a></span><span lang="en"><strong>Electronics and computer engineering</strong> student at <a href="https://www.eseo.fr/en/school/general-engineering-school/" target="_blank" rel="noopener">ESEO Angers</a>, France</span></p>
+<p class="txt"><span lang="fr">Je conçois des systèmes embarqués de bout en bout : du schéma électronique à la pièce imprimée en 3D, en passant par le programme en C. Je cherche une alternance pour confronter mes acquis à des défis concrets en entreprise.</span><span lang="en">I build embedded systems end to end: from the schematic to the 3D-printed part, with the C firmware in between. I am looking for an apprenticeship to put what I have learned to work on real challenges in a company.</span></p>
+<p class="row"><a class="btn solid" lang="fr" href="cv_boyer_romain.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Télécharger mon CV</a><a class="btn solid" lang="en" href="cv_boyer_romain_en.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download my CV</a><a class="btn" href="#projets"><span lang="fr">Voir mes projets</span><span lang="en">View my projects</span></a></p>
+<p class="soc"><a href="https://github.com/rbyr-gh" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8M15 22v-3.6c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.500 3.700 5.400 4 5.400 4a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 10.400c0 4.600 2.700 5.700 5.500 6-.6.6-.6 1.200-.5 2V22"/></svg></a><a href="https://linkedin.com/in/romainbyr" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2.500c0-3 4-3 4 0V16"/></svg></a><a href="mailto:romain_boyer@reseau.eseo.fr" aria-label="Email"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a></p>
+</div><div class="face"><img src="assets/photo1.jpg" width="1000" height="1000" alt="Portrait de Romain Boyer" data-en="Portrait of Romain Boyer"><p class="pill"><i></i><span lang="fr">Disponible en sept. 2027</span><span lang="en">Available Sept. 2027</span></p></div></div>
+<dl><div><dt><span lang="fr">Alternance recherchée, de septembre à septembre</span><span lang="en">Apprenticeship sought, September to September</span></dt><dd>2027 – 2029</dd></div></dl>
+</section>
+<section class="band alt" id="competences"><div class="head"><h2><span lang="fr">Compétences techniques</span><span lang="en">Technical skills</span></h2><p class="mut"><span lang="fr">De l’électronique analogique et numérique à la programmation bas niveau, avec la conception 3D pour donner forme aux projets.</span><span lang="en">From analog and digital electronics to low-level programming, with 3D design to give projects their final form.</span></p></div>
+<div class="grid"><article class="card skill"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/></svg><span lang="fr">Systèmes embarqués</span><span lang="en">Embedded systems</span></h3><ul class="tags"><li><span lang="fr">Programmation de microcontrôleurs</span><span lang="en">Microcontroller programming</span></li><li>STM32</li><li>UART</li><li>SPI</li><li>I²C</li><li>CAN</li></ul></article><article class="card skill"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-8 5 16 3-8h5"/></svg><span lang="fr">Électronique</span><span lang="en">Electronics</span></h3><ul class="tags"><li><span lang="fr">Conception de circuits</span><span lang="en">Circuit design</span></li><li>KiCad</li><li>Altium</li><li>LTSpice</li><li><span lang="fr">Oscilloscope</span><span lang="en">Oscilloscope</span></li><li><span lang="fr">Multimètre</span><span lang="en">Multimeter</span></li></ul></article><article class="card skill"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg><span lang="fr">Programmation</span><span lang="en">Programming</span></h3><ul class="tags"><li>C</li><li>C++</li><li>Python</li></ul></article><article class="card skill"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span lang="fr">Conception et impression 3D</span><span lang="en">3D design and printing</span></h3><ul class="tags"><li>Fusion</li><li><span lang="fr">CAO</span><span lang="en">CAD</span></li><li><span lang="fr">Simulation 3D</span><span lang="en">3D simulation</span></li><li><span lang="fr">Impression FDM</span><span lang="en">FDM printing</span></li></ul></article><article class="card skill"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg><span lang="fr">Informatique et outils</span><span lang="en">Computing and tools</span></h3><ul class="tags"><li>Linux</li><li>Windows</li><li>Git</li><li>Matlab / Simulink</li></ul></article><article class="card skill"><h3><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18z"/></svg><span lang="fr">Langues</span><span lang="en">Languages</span></h3><ul class="tags"><li><span lang="fr">Français</span><span lang="en">French</span></li><li><span lang="fr">Anglais, pratique professionnelle</span><span lang="en">English, professional working proficiency</span></li></ul></article></div></section>
+<section class="band" id="projets"><div class="head"><h2><span lang="fr">Projets</span><span lang="en">Projects</span></h2><p class="mut"><span lang="fr">Schémas, photos, vidéos et modèles 3D de mes réalisations.</span><span lang="en">Schematics, photos, videos and 3D models of what I have built.</span></p></div>
+<div class="grid projs"><article class="card proj">
+<img src="assets/brasrobotique.jpg" width="893" height="556" loading="lazy" alt="Modèle 3D du bras robotique dans Fusion" data-en="3D model of the robotic arm in Fusion">
+<div><p class="meta"><span><span lang="fr">Systèmes embarqués</span><span lang="en">Embedded systems</span></span><span>2025</span></p>
+<h3><span lang="fr">Bras robotique 4 axes</span><span lang="en">4-axis robotic arm</span></h3><p class="mut"><span lang="fr">Un bras articulé conçu de bout en bout : schéma électronique, programme en C, pièces modélisées puis imprimées en 3D.</span><span lang="en">An articulated arm designed end to end: schematic, C firmware, and parts modelled then 3D printed.</span></p><ul class="tags"><li>C</li><li>STM32</li><li>KiCad</li><li>Fusion</li><li><span lang="fr">Impression 3D</span><span lang="en">3D printing</span></li></ul>
+<p class="row"><a class="btn solid" href="projets/projet-1/index.html"><span lang="fr">Voir le projet</span><span lang="en">View project</span></a><a class="btn" href="https://github.com/rbyr-gh/robotic-arm" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8M15 22v-3.6c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.500 3.700 5.400 4 5.400 4a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 10.400c0 4.600 2.700 5.700 5.500 6-.6.6-.6 1.200-.5 2V22"/></svg>Code</a></p></div>
+</article><article class="card proj">
+<img src="assets/cablage2.jpg" width="1200" height="748" loading="lazy" alt="Carte du module ultrasons avec émetteur et récepteur" data-en="Ultrasound module board with emitter and receiver">
+<div><p class="meta"><span><span lang="fr">Traitement du signal</span><span lang="en">Signal processing</span></span><span>2025</span></p>
+<h3><span lang="fr">Module ultrasons</span><span lang="en">Ultrasound module</span></h3><p class="mut"><span lang="fr">Une chaîne analogique qui amplifie, filtre et compare l’écho d’un capteur pour mesurer une distance.</span><span lang="en">An analog chain that amplifies, filters and compares a sensor’s echo to measure distance.</span></p><ul class="tags"><li><span lang="fr">Électronique analogique</span><span lang="en">Analog electronics</span></li><li>LTSpice</li><li><span lang="fr">Acquisition de signal</span><span lang="en">Signal acquisition</span></li><li><span lang="fr">Filtrage</span><span lang="en">Filtering</span></li></ul>
+<p class="row"><a class="btn solid" href="projets/projet-3/index.html"><span lang="fr">Voir le projet</span><span lang="en">View project</span></a></p></div>
+</article><article class="card proj">
+<img src="assets/cablage.jpg" width="1200" height="747" loading="lazy" alt="Carte du loquet avec clavier, écran et gâche électrique" data-en="Latch board with keypad, screen and electric strike">
+<div><p class="meta"><span><span lang="fr">Systèmes embarqués</span><span lang="en">Embedded systems</span></span><span>2024</span></p>
+<h3><span lang="fr">Loquet électronique sécurisé</span><span lang="en">Secure electronic latch</span></h3><p class="mut"><span lang="fr">Un contrôle d’accès par code qui se bloque après trois tentatives incorrectes.</span><span lang="en">Code-based access control that locks out after three incorrect attempts.</span></p><ul class="tags"><li>C</li><li>STM32</li><li>PCB</li><li><span lang="fr">Clavier matriciel</span><span lang="en">Matrix keypad</span></li></ul>
+<p class="row"><a class="btn solid" href="projets/projet-2/index.html"><span lang="fr">Voir le projet</span><span lang="en">View project</span></a><a class="btn" href="https://github.com/rbyr-gh/safe-latch" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8M15 22v-3.6c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.500 3.700 5.400 4 5.400 4a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 10.400c0 4.600 2.700 5.700 5.500 6-.6.6-.6 1.200-.5 2V22"/></svg>Code</a></p></div>
+</article></div></section>
+<section class="band alt" id="parcours"><div class="head"><h2><span lang="fr">Parcours</span><span lang="en">Background</span></h2></div>
+<div class="two cols"><div><h3><span lang="fr">Formation</span><span lang="en">Education</span></h3><ol class="tl"><li><p class="when"><span lang="fr">2024 à 2029</span><span lang="en">2024 to 2029</span></p><h4><span lang="fr">Diplôme d’ingénieur en électronique et informatique</span><span lang="en">Engineering degree in electronics and computer science</span></h4><p class="org"><span lang="fr"><a href="https://www.eseo.fr/ecole/ecole-ingenieurs-generalistes/" target="_blank" rel="noopener">ESEO, Angers</a></span><span lang="en"><a href="https://www.eseo.fr/en/school/general-engineering-school/" target="_blank" rel="noopener">ESEO, Angers</a></span></p><p class="mut"><span lang="fr">Prépa intégrée de 2024 à 2026, puis cycle ingénieur sous statut étudiant en 2026-2027. Objectif : poursuivre en alternance à partir de septembre 2027.</span><span lang="en">Integrated preparatory programme from 2024 to 2026, then first year of the engineering cycle as a full-time student in 2026-2027. Goal: continue as an apprentice from September 2027.</span></p></li><li><p class="when"><span lang="fr">2021 à 2024</span><span lang="en">2021 to 2024</span></p><h4><span lang="fr">Baccalauréat général</span><span lang="en">French general baccalaureate</span></h4><p class="org"><span lang="fr">Lycée Sacré-Cœur La Salle, Angers</span><span lang="en">Sacré-Cœur La Salle high school, Angers</span></p><p class="mut"><span lang="fr">Spécialités Mathématiques et NSI. Options Mathématiques expertes et Mathématiques en anglais (DNL).</span><span lang="en">Majors in Mathematics and Computer Science (NSI). Additional options: advanced mathematics, and mathematics taught in English.</span></p></li></ol></div><div><h3><span lang="fr">Expériences professionnelles</span><span lang="en">Work experience</span></h3><ol class="tl"><li><p class="when"><span lang="fr">Depuis sept. 2026</span><span lang="en">Since Sept. 2026</span></p><h4><span lang="fr">Livreur de repas à domicile</span><span lang="en">Food delivery courier</span></h4><p class="org">Uber Eats</p><p class="mut"><span lang="fr">Environ 10 heures par semaine en moyenne.</span><span lang="en">About 10 hours a week on average.</span></p></li><li><p class="when"><span lang="fr">Depuis août 2026</span><span lang="en">Since Aug. 2026</span></p><h4><span lang="fr">Fondateur</span><span lang="en">Founder</span></h4><p class="org"><a href="https://tofix.fr" target="_blank" rel="noopener">toFix</a></p><p class="mut"><span lang="fr">Réparation de smartphones, tablettes et ordinateurs à domicile.</span><span lang="en">At-home repair of smartphones, tablets and computers.</span></p></li><li><p class="when"><span lang="fr">Sept. à nov. 2026</span><span lang="en">Sept. to Nov. 2026</span></p><h4><span lang="fr">Employé polyvalent</span><span lang="en">General assistant</span></h4><p class="org"><span lang="fr">L’Escale, bar-tabac à Bouchemaine</span><span lang="en">L’Escale, bar and tobacconist in Bouchemaine</span></p><p class="mut"><span lang="fr">Temps partiel pendant l’année scolaire, 9 h 30 chaque samedi.</span><span lang="en">Part-time during the school year, 9.5 hours every Saturday.</span></p></li><li><p class="when"><span lang="fr">Mai 2025 à juil. 2026</span><span lang="en">May 2025 to July 2026</span></p><h4><span lang="fr">Vendeur en boulangerie</span><span lang="en">Bakery sales assistant</span></h4><p class="org"><span lang="fr">Maison Bécam, Bouchemaine</span><span lang="en">Maison Bécam, Bouchemaine</span></p><p class="mut"><span lang="fr">Temps partiel pendant l’année scolaire, 9 h 30 chaque dimanche. Temps complet pendant les étés 2025 et 2026.</span><span lang="en">Part-time during the school year, 9.5 hours every Sunday. Full-time over the summers of 2025 and 2026.</span></p></li></ol></div></div></section>
+<section class="band" id="contact"><div class="two"><div class="ask"><h2><span lang="fr">Travaillons ensemble</span><span lang="en">Let’s work together</span></h2>
+<p class="mut"><span lang="fr">Vous cherchez un alternant en électronique et informatique à partir de septembre 2027 ? Écrivez-moi, je serai ravi d’échanger.</span><span lang="en">Looking for an apprentice in electronics and computer science from September 2027? Write to me, I would be glad to talk.</span></p>
+<p class="row"><a class="btn solid" href="mailto:romain_boyer@reseau.eseo.fr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span lang="fr">M’écrire</span><span lang="en">Email me</span></a><button class="btn" id="copy"><span lang="fr">Copier l’adresse</span><span lang="en">Copy address</span></button></p>
+<p class="row"><a class="btn" lang="fr" href="cv_boyer_romain.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Télécharger mon CV</a><a class="btn" lang="en" href="cv_boyer_romain_en.pdf" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Download my CV</a></p></div>
+<div><ul class="con"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><small><span lang="fr">Email</span><span lang="en">Email</span></small><a href="mailto:romain_boyer@reseau.eseo.fr">romain_boyer@reseau.eseo.fr</a></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5m0 2.500c0-3 4-3 4 0V16"/></svg><div><small><span lang="fr">LinkedIn</span><span lang="en">LinkedIn</span></small><a href="https://linkedin.com/in/romainbyr" target="_blank" rel="noopener">/in/romainbyr</a></div></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8M15 22v-3.6c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.500 3.700 5.400 4 5.400 4a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 10.400c0 4.600 2.700 5.700 5.500 6-.6.6-.6 1.200-.5 2V22"/></svg><div><small><span lang="fr">GitHub</span><span lang="en">GitHub</span></small><a href="https://github.com/rbyr-gh" target="_blank" rel="noopener">/rbyr-gh</a></div></li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><div><small><span lang="fr">Pour les recruteurs</span><span lang="en">For employers</span></small><a href="https://www.eseo.fr/formations/cycle-ingenieur-eseo-statut-apprenti/" target="_blank" rel="noopener"><span lang="fr">L’alternance à l’ESEO</span><span lang="en">Apprenticeships at ESEO (French)</span></a></div></li></ul></div></div></section>
+</main>
+<footer><div><span>© 2026 Romain Boyer</span><a href="#accueil"><span lang="fr">Haut de page</span><span lang="en">Back to top</span></a></div></footer>
+<dialog id="light" aria-labelledby="t-light"><header><h2 id="t-light"></h2><button class="icon" data-close aria-label="Fermer" data-en="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><img alt=""></dialog>
+<script src="assets/site.js"></script>
+</body></html>

@@ -1,206 +1,22 @@
 <!DOCTYPE html>
-<html lang="fr" data-lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title data-fr-title="Loquet contrôlé par clavier matriciel" data-en-title="Latch controlled by matrix keypad">Latch controlled by matrix keypad</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Sora:wght@200;300;400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../shared.css">
-  <style>
-    .lang-switch{display:flex;gap:.3rem;}
-    .lang-btn{background:none;border:1px solid var(--border);border-radius:2px;padding:.2rem .55rem;font-family:var(--mono);font-size:11px;color:var(--ink3);cursor:pointer;transition:all var(--transition);}
-    .lang-btn.active{background:var(--ink);color:var(--bg);border-color:var(--ink);}
-    .lang-btn:hover:not(.active){border-color:var(--ink2);color:var(--ink2);}
-    [data-lang="fr"] [data-en]{display:none!important;}
-    [data-lang="en"] [data-fr]{display:none!important;}
-
-    .anim{opacity:0;transform:translateY(28px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);}
-    .anim-left{opacity:0;transform:translateX(-40px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);}
-    .anim-right{opacity:0;transform:translateX(40px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1);}
-    .anim.visible,.anim-left.visible,.anim-right.visible{opacity:1;transform:none;}
-    .anim-d1{transition-delay:.07s;}.anim-d2{transition-delay:.14s;}.anim-d3{transition-delay:.21s;}
-
-    .page-wrap{max-width:1100px;margin:0 auto;padding:80px max(2rem,6vw) 80px;}
-    .breadcrumb{display:flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:11px;color:var(--ink3);margin-bottom:3rem;padding-top:60px;}
-    .breadcrumb a{color:var(--ink3);text-decoration:none;transition:color var(--transition);}
-    .breadcrumb a:hover{color:var(--accent);}
-    .breadcrumb-sep{opacity:.4;}
-
-    .project-header{margin-bottom:3.5rem;border-bottom:1px solid var(--border);padding-bottom:3rem;}
-    .project-header-row{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;flex-wrap:wrap;}
-    .project-type-label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem;display:flex;align-items:center;gap:.7rem;}
-    .project-type-label::before{content:'';display:inline-block;width:20px;height:1px;background:var(--accent);}
-    .project-header h1{font-size:clamp(1.9rem,4vw,3rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:1.1rem;}
-    .lead{font-size:1rem;font-weight:300;color:var(--ink2);max-width:560px;line-height:1.8;}
-    .project-tags-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem;}
-    .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;flex-shrink:0;}
-    .meta-item{padding:.9rem 1.1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);min-width:100px;}
-    .meta-label{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:.3rem;}
-    .meta-value{font-size:13px;font-weight:600;}
-
-    .project-body{display:grid;grid-template-columns:1fr 280px;gap:3.5rem;align-items:start;}
-    .project-content h2{font-size:1.2rem;font-weight:600;letter-spacing:-.02em;margin:2rem 0 .8rem;}
-    .project-content h2:first-child{margin-top:0;}
-    .project-content p{color:var(--ink2);font-weight:300;line-height:1.85;margin-bottom:1rem;}
-    .project-content ul{list-style:none;padding:0;margin-bottom:1rem;}
-    .project-content li{display:flex;align-items:flex-start;gap:.6rem;color:var(--ink2);font-weight:300;line-height:1.7;margin-bottom:.4rem;}
-    .project-content li::before{content:'—';color:var(--accent);flex-shrink:0;font-family:var(--mono);font-size:12px;margin-top:2px;}
-    .project-content code{font-family:var(--mono);font-size:13px;background:var(--bg2);border:1px solid var(--border);padding:.12em .42em;border-radius:2px;color:var(--accent);}
-    .code-block{background:var(--ink);border-radius:var(--radius);padding:1.4rem 1.6rem;margin:1.5rem 0;overflow-x:auto;}
-    .code-block pre{font-family:var(--mono);font-size:12px;color:#e8e4d8;line-height:1.7;white-space:pre;}
-    .code-block .kw{color:#c8521a;}.code-block .cm{color:#6a6860;}.code-block .st{color:#7eb88a;}.code-block .nm{color:#8ab4e8;}
-
-    /* Galerie images */
-    .img-gallery{margin:2rem 0;}
-    .img-gallery-title{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:1rem;}
-    .img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.8rem;}
-    .img-item{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;position:relative;aspect-ratio:4/3;background:var(--bg2);transition:border-color var(--transition),transform var(--transition);}
-    .img-item:hover{border-color:var(--ink);transform:translateY(-2px);}
-    .img-item img{width:100%;height:100%;object-fit:cover;display:block;}
-    .img-lightbox{display:none;position:fixed;inset:0;z-index:998;background:rgba(20,19,16,.95);align-items:center;justify-content:center;}
-    .img-lightbox.open{display:flex;}
-    .img-lightbox img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:4px;}
-    .img-lightbox-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:#fff;font-size:1.8rem;cursor:pointer;opacity:.7;}
-    .img-lightbox-close:hover{opacity:1;}
-    .img-lightbox-caption{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.5);}
-
-    /* Image pleine largeur */
-    .project-image{border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin:1.5rem 0;}
-    .project-image img{display:block;width:100%;max-height:360px;object-fit:cover;}
-    .project-image-caption{font-family:var(--mono);font-size:11px;color:var(--ink3);padding:.6rem 1rem;border-top:1px solid var(--border);background:var(--bg2);}
-    .project-image-placeholder{height:180px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--ink3);border-style:dashed;border-width:1px;border-color:var(--border);}
-
-    .project-sidebar{display:flex;flex-direction:column;gap:1.2rem;}
-    .sidebar-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
-    .sidebar-card-title{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);padding:.8rem 1.2rem;border-bottom:1px solid var(--border);background:var(--bg2);}
-    .sidebar-card-body{padding:1.2rem;}
-    .sidebar-link{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-size:12px;color:var(--ink2);text-decoration:none;padding:.5rem 0;border-bottom:1px solid var(--bg2);transition:color var(--transition);}
-    .sidebar-link:last-child{border-bottom:none;}
-    .sidebar-link:hover{color:var(--accent);}
-
-    @media(max-width:900px){.project-body{grid-template-columns:1fr;}.meta-grid{grid-template-columns:repeat(4,1fr);}}
-    @media(max-width:600px){.meta-grid{grid-template-columns:1fr 1fr;}.project-header-row{flex-direction:column;}}
-  </style>
+<meta charset="utf-8"><title data-f="Loquet électronique sécurisé, Romain Boyer" data-e="Secure electronic latch, Romain Boyer">Loquet électronique sécurisé, Romain Boyer</title><link rel="icon" href="data:,">
+<meta name="description" content="Un contrôle d’accès par code qui se bloque après trois tentatives incorrectes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
-
-  <nav>
-    <a class="nav-logo" href="../../index.html">// portfolio</a>
-    <ul class="nav-links">
-      <li><a href="../../index.html#apropos"><span data-fr>À propos</span><span data-en>About</span></a></li>
-      <li><a href="../../index.html#projets"><span data-fr>Projets</span><span data-en>Projects</span></a></li>
-      <li><a href="../../index.html#cv">CV</a></li>
-      <li><a href="../../index.html#contact">Contact</a></li>
-    </ul>
-    <div class="lang-switch">
-      <button class="lang-btn active" onclick="setLang('fr',this)">FR</button>
-      <button class="lang-btn" onclick="setLang('en',this)">EN</button>
-    </div>
-  </nav>
-
-  <div class="page-wrap">
-
-    <nav class="breadcrumb">
-      <a href="../../index.html">Portfolio</a>
-      <span class="breadcrumb-sep">/</span>
-      <a href="../../index.html#projets"><span data-fr>Projets</span><span data-en>Projects</span></a>
-      <span class="breadcrumb-sep">/</span>
-      <span data-fr>Loquet contrôlé par clavier matriciel</span><span data-en>Latch controlled by matrix keypad</span>
-    </nav>
-
-    <header class="project-header anim">
-      <div class="project-header-row">
-        <div>
-          <!-- ✏️ TYPE -->
-          <div class="project-type-label"><span data-fr>Systèmes embarqués</span><span data-en>Embedded systems</span></div>
-          <!-- ✏️ TITRE -->
-          <h1><span data-fr>Loquet contrôlé par clavier matriciel</span><span data-en>Latch controlled by matrix keypad</span></h1>
-          <!-- ✏️ DESCRIPTION -->
-          <p class="lead">
-            <span data-fr>Un loquet électronique entièrement conçu et réalisé individuellement, contrôlé via un clavier matriciel pour verrouiller et déverrouiller de manière sécurisée.</span>
-            <span data-en>An electronic latch fully designed and developed individually, controlled via a matrix keypad to securely lock and unlock.</span>
-          </p>
-          <div class="project-tags-row">
-            <!-- ✏️ TAGS -->
-            <span class="tag">C</span><span class="tag">STM32</span><span class="tag">PCB</span>
-          </div>
-        </div>
-        <div class="meta-grid">
-          <div class="meta-item"><div class="meta-label" data-fr>Durée</div><div class="meta-label" data-en>Duration</div><div class="meta-value">6 <span data-fr>sem.</span><span data-en>wks</span></div></div>
-          <div class="meta-item"><div class="meta-label" data-fr>Année</div><div class="meta-label" data-en>Year</div><div class="meta-value">2024</div></div>
-          <div class="meta-item"><div class="meta-label">Type</div><div class="meta-value" data-fr>Scolaire</div><div class="meta-value" data-en>School</div></div>
-          <div class="meta-item"><div class="meta-label">Statut</div><div class="meta-value" data-fr>Terminé</div><div class="meta-value" data-en>Done</div></div>
-        </div>
-      </div>
-    </header>
-
-    <div class="project-body">
-      <main class="project-content">
-
-        <h2 class="anim"><span data-fr>Contexte & Objectifs</span><span data-en>Context & Goals</span></h2>
-        <p class="anim" data-fr>Dans de nombreuses applications (sécurité, contrôle d’accès, automatisation domestique ou industrielle), certaines opérations nécessitent une intervention humaine répétitive ou délicate, ce qui peut générer des erreurs ou des risques. Pour améliorer la précision, réduire l’effort et garantir la sécurité, ce projet présente un loquet électronique entièrement conçu et réalisé individuellement, contrôlé via un clavier matriciel. Ce système permet de verrouiller et déverrouiller un mécanisme de manière fiable et rapide, tout en offrant une interface simple et intuitive pour l’utilisateur.</p>
-        <p class="anim" data-en>In many applications (security, access control, home or industrial automation), certain operations require repetitive or delicate human intervention, which can lead to errors or risks. To improve accuracy, reduce effort, and ensure safety, this project presents a fully designed and individually developed electronic latch, controlled via a matrix keypad. This system enables reliable and fast locking and unlocking of a mechanism, while providing a simple and intuitive interface for the user.</p>
-
-        <!-- ✏️ IMAGE PRINCIPALE — remplacez le placeholder par une vraie image -->
-        <div class="project-image anim">
-          <img src="schema.jpg" alt="Schéma du montage">
-          <div class="project-image-caption"><span data-fr>Schéma du montage électronique</span><span data-en>Electronics schematic</span></div>
-        </div>
-
-        <h2 class="anim"><span data-fr>Architecture technique</span><span data-en>Technical Architecture</span></h2>
-        <p class="anim" data-fr>Le loquet électronique est conçu pour offrir un contrôle sécurisé et intuitif. Une interface affiche les informations importantes, permettant à l’utilisateur de savoir si le code saisi est correct. Des LED indiquent visuellement la validité du code : elles s’allument ou s’éteignent en fonction de la réussite ou de l’échec. Lorsqu’un code correct est saisi, la gâche électrique s’ouvre pour permettre l’accès, puis se referme automatiquement après usage. Le système inclut également une sécurité : il se bloque après trois tentatives incorrectes, empêchant toute manipulation non autorisée. Enfin, il est possible de changer le code, offrant une flexibilité et un contrôle supplémentaire à l’utilisateur.</p>
-        <p class="anim" data-en>The electronic latch is designed to provide secure and intuitive control. An interface displays key information, allowing the user to verify whether the entered code is correct. LEDs provide visual feedback by turning on or off depending on success or failure. When the correct code is entered, the electric strike unlocks to grant access, then automatically locks again after use. The system also includes a security feature: it locks after three incorrect attempts, preventing unauthorized access. Finally, the code can be changed, offering additional flexibility and control to the user.</p>
-
-        <a href="../../index.html#projets" class="btn btn-ghost anim anim-right anim-d2" style="width:100%;justify-content:center;">
-          ← <span data-fr>Tous les projets</span><span data-en>All projects</span>
-        </a>
-      </main>
-
-      <aside class="project-sidebar">
-        <div class="sidebar-card anim anim-right">
-          <div class="sidebar-card-title"><span data-fr>Ressources</span><span data-en>Resources</span></div>
-          <div class="sidebar-card-body">
-            <a href="https://github.com/rbyr-gh/safe-latch" class="sidebar-link">⎋ GitHub</a>
-          </div>
-        </div>
-        <div class="sidebar-card anim anim-right anim-d1">
-          <div class="sidebar-card-title"><span data-fr>Composants</span><span data-en>Components</span></div>
-          <div class="sidebar-card-body" style="font-family:var(--mono);font-size:12px;color:var(--ink2);line-height:2.1;">
-            <!-- ✏️ LISTE COMPOSANTS -->
-            MCU Nucleo-G431KB<br>16-key matrix keypad<br>TFT Screen "ILI9341"<br>Electric strike<br>Buzzer
-          </div>
-        </div>
-      </aside>
-    </div>
-
-  </div>
-
-  <div class="img-lightbox" id="lightbox" onclick="closeLight(event)">
-    <button class="img-lightbox-close" onclick="closeLight()">✕</button>
-    <img id="lightboxImg" src="" alt="">
-    <div class="img-lightbox-caption" id="lightboxCaption"></div>
-  </div>
-
-  <footer>
-    <span class="footer-copy">© 2026 Romain Boyer</span>
-    <div class="footer-links">
-      <a href="../../index.html"><span data-fr>Accueil</span><span data-en>Home</span></a>
-      <a href="../../index.html#contact">Contact</a>
-    </div>
-  </footer>
-
-  <script>
-    function setLang(lang,btn){document.documentElement.setAttribute('data-lang',lang);document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');try{localStorage.setItem('portfolio-lang',lang);}catch(e){}}
-    try{const s=localStorage.getItem('portfolio-lang');if(s){document.documentElement.setAttribute('data-lang',s);document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.toLowerCase()===s));}}catch(e){}
-
-    const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});
-    document.querySelectorAll('.anim,.anim-left,.anim-right').forEach(el=>io.observe(el));
-
-    function openLight(el){const img=el.querySelector('img');if(!img)return;document.getElementById('lightboxImg').src=img.src;document.getElementById('lightboxCaption').textContent=img.dataset.caption||img.alt||'';document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden';}
-    function closeLight(e){if(e&&e.target!==document.getElementById('lightbox')&&!e.target.classList.contains('img-lightbox-close'))return;document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
-    document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}});
-  </script>
-</body>
-</html>
+<nav aria-label="Navigation principale" data-en="Main navigation"><div><a class="name" href="../../index.html#accueil">Romain Boyer</a>
+<div class="links"><a href="../../index.html#competences"><span lang="fr">Compétences</span><span lang="en">Skills</span></a><a href="../../index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a><a href="../../index.html#parcours"><span lang="fr">Parcours</span><span lang="en">Background</span></a><a href="../../index.html#contact"><span lang="fr">Contact</span><span lang="en">Contact</span></a></div>
+<div class="sw"><button data-l="fr" aria-pressed="true" title="Français">FR</button><button data-l="en" aria-pressed="false" title="English">EN</button></div>
+<button class="icon" id="theme" aria-label="Changer de thème" data-en="Toggle theme"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z"/></svg></button></div></nav>
+<main id="accueil"><section class="band page"><p class="crumb"><a href="../../index.html">Portfolio</a><span>/</span><a href="../../index.html#projets"><span lang="fr">Projets</span><span lang="en">Projects</span></a><span>/</span><span><span lang="fr">Loquet électronique sécurisé</span><span lang="en">Secure electronic latch</span></span></p>
+<div class="phead"><div><p class="mut"><span lang="fr">Systèmes embarqués</span><span lang="en">Embedded systems</span></p><h1><span lang="fr">Loquet électronique sécurisé</span><span lang="en">Secure electronic latch</span></h1><p class="lead"><span lang="fr">Un loquet électronique entièrement conçu et réalisé individuellement, contrôlé via un clavier matriciel pour verrouiller et déverrouiller de manière sécurisée.</span><span lang="en">An electronic latch fully designed and developed individually, controlled via a matrix keypad to securely lock and unlock.</span></p><ul class="tags"><li>C</li><li>STM32</li><li>PCB</li><li><span lang="fr">Clavier matriciel</span><span lang="en">Matrix keypad</span></li></ul></div>
+<dl class="facts"><div><dt><span lang="fr">Durée</span><span lang="en">Duration</span></dt><dd><span lang="fr">6 semaines</span><span lang="en">6 weeks</span></dd></div><div><dt><span lang="fr">Année</span><span lang="en">Year</span></dt><dd>2024</dd></div><div><dt>Type</dt><dd><span lang="fr">Scolaire</span><span lang="en">School</span></dd></div><div><dt><span lang="fr">Statut</span><span lang="en">Status</span></dt><dd><span lang="fr">Terminé</span><span lang="en">Done</span></dd></div></dl></div>
+<div class="pbody"><div class="pmain"><h2><span lang="fr">Contexte et objectifs</span><span lang="en">Context and goals</span></h2><p><span lang="fr">Dans de nombreuses applications (sécurité, contrôle d’accès, automatisation domestique ou industrielle), certaines opérations nécessitent une intervention humaine répétitive ou délicate, ce qui peut générer des erreurs ou des risques. Pour améliorer la précision, réduire l’effort et garantir la sécurité, ce projet présente un loquet électronique entièrement conçu et réalisé individuellement, contrôlé via un clavier matriciel. Ce système permet de verrouiller et déverrouiller un mécanisme de manière fiable et rapide, tout en offrant une interface simple et intuitive pour l’utilisateur.</span><span lang="en">In many applications (security, access control, home or industrial automation), certain operations require repetitive or delicate human intervention, which can lead to errors or risks. To improve accuracy, reduce effort, and ensure safety, this project presents a fully designed and individually developed electronic latch, controlled via a matrix keypad. This system enables reliable and fast locking and unlocking of a mechanism, while providing a simple and intuitive interface for the user.</span></p><figure><button class="zoom" data-zoom><img src="schema.jpg" width="2490" height="1093" loading="lazy" alt="Schéma du montage" data-en="Wiring diagram"></button><figcaption><span lang="fr">Schéma du montage. Cliquez pour agrandir.</span><span lang="en">Wiring diagram. Click to enlarge.</span></figcaption></figure><h2><span lang="fr">Architecture technique</span><span lang="en">Technical architecture</span></h2><p><span lang="fr">Le loquet électronique est conçu pour offrir un contrôle sécurisé et intuitif. Une interface affiche les informations importantes, permettant à l’utilisateur de savoir si le code saisi est correct. Des LED indiquent visuellement la validité du code : elles s’allument ou s’éteignent en fonction de la réussite ou de l’échec. Lorsqu’un code correct est saisi, la gâche électrique s’ouvre pour permettre l’accès, puis se referme automatiquement après usage. Le système inclut également une sécurité : il se bloque après trois tentatives incorrectes, empêchant toute manipulation non autorisée. Enfin, il est possible de changer le code, offrant une flexibilité et un contrôle supplémentaire à l’utilisateur.</span><span lang="en">The electronic latch is designed to provide secure and intuitive control. An interface displays key information, allowing the user to verify whether the entered code is correct. LEDs provide visual feedback by turning on or off depending on success or failure. When the correct code is entered, the electric strike unlocks to grant access, then automatically locks again after use. The system also includes a security feature: it locks after three incorrect attempts, preventing unauthorized access. Finally, the code can be changed, offering additional flexibility and control to the user.</span></p><p class="row"><a class="btn" href="../../index.html#projets"><span lang="fr">Tous les projets</span><span lang="en">All projects</span></a></p></div>
+<aside class="side"><section class="card box"><h2><span lang="fr">Composants</span><span lang="en">Components</span></h2><ul class="tags"><li>Nucleo-G431KB</li><li><span lang="fr">Clavier matriciel 16 touches</span><span lang="en">16-key matrix keypad</span></li><li><span lang="fr">Écran TFT ILI9341</span><span lang="en">ILI9341 TFT screen</span></li><li><span lang="fr">Gâche électrique</span><span lang="en">Electric strike</span></li><li><span lang="fr">Buzzer</span><span lang="en">Buzzer</span></li><li><span lang="fr">LED</span><span lang="en">LEDs</span></li></ul></section><section class="card box"><h2><span lang="fr">Fichiers et ressources</span><span lang="en">Files and resources</span></h2><ul class="files"><li><a href="https://github.com/rbyr-gh/safe-latch" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.3-6-2.8M15 22v-3.6c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.500 3.700 5.400 4 5.400 4a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 10.400c0 4.600 2.700 5.700 5.500 6-.6.6-.6 1.200-.5 2V22"/></svg><span lang="fr">Code sur GitHub</span><span lang="en">Code on GitHub</span></a></li><li><a href="schema.jpg" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span lang="fr">Schéma</span><span lang="en">Schematic</span><span class="mut">JPG</span></a></li></ul></section></aside></div></section></main>
+<footer><div><span>© 2026 Romain Boyer</span><a href="#accueil"><span lang="fr">Haut de page</span><span lang="en">Back to top</span></a></div></footer>
+<dialog id="light" aria-labelledby="t-light"><header><h2 id="t-light"></h2><button class="icon" data-close aria-label="Fermer" data-en="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><img alt=""></dialog>
+<script src="../../assets/site.js"></script>
+</body></html>
