@@ -11,7 +11,7 @@ const th=load('theme');if(th)root.dataset.theme=th;
 document.getElementById('theme').addEventListener('click',()=>{const n=root.dataset.theme==='light'?'dark':'light';root.dataset.theme=n;save('theme',n)});
 $$('[data-open]').forEach(b=>b.addEventListener('click',()=>document.getElementById('d-'+b.dataset.open).showModal()));
 $$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
-document.getElementById('copy')?.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('romain_boyer@reseau.eseo.fr');b.classList.add('done');b.innerHTML=root.lang==='fr'?'Adresse copiée':'Address copied'}catch{b.textContent='romain_boyer@reseau.eseo.fr'}});
+document.getElementById('copy')?.addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('romain_boyer@outlook.com');b.classList.add('done');b.innerHTML=root.lang==='fr'?'Adresse copiée':'Address copied'}catch{b.textContent='romain_boyer@outlook.com'}});
 const light=document.getElementById('light');
 $$('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{const a=b.querySelector('img'),g=light.querySelector('img');g.src=a.src;g.alt=a.alt;light.querySelector('h2').textContent=a.alt;light.showModal()}));
 
