@@ -31,6 +31,16 @@ const face=document.querySelector('.face'),hero=document.querySelector('.hero');
 if(face&&matchMedia('(hover:hover)').matches){hero.addEventListener('pointermove',e=>{const b=face.getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/innerWidth,y=(e.clientY-b.top-b.height/2)/innerHeight;face.style.transform=`perspective(900px) rotateY(${x*16}deg) rotateX(${-y*16}deg)`});hero.addEventListener('pointerleave',()=>face.style.transform='')}
 }
 $$('.card').forEach(k=>k.addEventListener('pointermove',e=>{const b=k.getBoundingClientRect();k.style.setProperty('--x',e.clientX-b.left+'px');k.style.setProperty('--y',e.clientY-b.top+'px')}));
+// Rond vert autour du curseur : il se remplit sur ce qui est cliquable et s'élargit sur les vignettes pour laisser place à leur reflet.
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+const cur=document.createElement('div');cur.className='cur';cur.setAttribute('aria-hidden','true');cur.append(document.createElement('i'));document.body.append(cur);let cx=0,cy=0;
+const look=t=>{const hit=t?.closest?.('a,button,video,summary,label,input,select,textarea');cur.classList.toggle('fill',!!hit);cur.classList.toggle('wide',!hit&&!!t?.closest?.('.card'))};
+addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;cx=e.clientX;cy=e.clientY;
+const host=document.querySelector('dialog[open]')||document.body;if(cur.parentNode!==host)host.append(cur); // une fenêtre ouverte passe au-dessus de toute la page
+cur.style.transform=`translate(${cx}px,${cy}px)`;cur.classList.add('on');look(e.target)},{passive:true});
+addEventListener('scroll',()=>{if(cur.classList.contains('on'))look(document.elementFromPoint(cx,cy))},{passive:true});
+root.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+}
 // Vue 3D : modèles .glb chargés avec three.js
 const box=document.getElementById('viewer');
 if(box){
